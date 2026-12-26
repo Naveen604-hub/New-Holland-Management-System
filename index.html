@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Holland Agriculture Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
+    <div class="welcome-content">
+      <img
+        src="new-holland-logo.png"
+        alt="New Holland Agriculture"
+        class="welcome-logo"
+      />
+      <p class="welcome-eyebrow">New Holland Agriculture</p>
+      <h1 id="welcomeTitle">Welcome to New Holland Agriculture Management</h1>
+      <p>
+        Explore NH Tractor Models, Rig Mounting Systems, and Spare Parts.
+      </p>
+      <button class="btn btn-primary" id="enterManagementBtn">Get Started</button>
+    </div>
+  </section>
+
+  <header class="navbar hidden" id="appNavbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="brand-badge">NH</span>
+        <div>
+          <h1>New Holland</h1>
+          <p class="brand-sub">Tractors, Spares & Rig Mounting</p>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-section="tractors">Tractor Models</button>
+        <button class="nav-btn" data-section="rigs">Rig Mounting Tractors</button>
+        <button class="nav-btn" data-section="rotavators">Rotavators</button>
+        <button class="nav-btn" data-section="spares">Spare Parts</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="Open Estimate Cart">
+          <span>Estimate Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero hidden" id="appHero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">New Holland Tractors</span>
+        <h2>New Holland Tractors, Genuine Spares & Rig Mountings</h2>
+        <p>
+          Explore our range of New Holland tractors, compatible rig mounting systems, and genuine spare parts. Use the filters to find the right model, rig, or part for your agricultural needs.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <h3 id="statTractors">0</h3>
+          <p>Tractor Models</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="statRigs">0</h3>
+          <p>Rig Systems</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="statSpares">0</h3>
+          <p>Spare Parts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content hidden" id="appMain">
+    <section class="controls-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search model, rig type, or spare part (e.g., 5630, DTH Rig, Gasket)..."
+      />
+
+      <div class="filter-group" id="tractorFilters">
+        <select id="hpFilter" class="select-input">
+          <option value="all">All HP Ranges</option>
+          <option value="low">Under 40 HP</option>
+          <option value="mid">40 – 55 HP</option>
+          <option value="high">Above 55 HP (Rig Ready)</option>
+        </select>
+
+        <select id="driveFilter" class="select-input">
+          <option value="all">All Drive Types</option>
+          <option value="2WD">2WD</option>
+          <option value="4WD">4WD</option>
+        </select>
+      </div>
+
+      
+      <div class="filter-group hidden" id="rigFilters">
+        <select id="rigTypeFilter" class="select-input">
+          <option value="all">All Rig Types</option>
+          <option value="DTH Borewell">DTH Borewell Rig</option>
+          <option value="Piling & Auger">Piling & Auger Rig</option>
+          <option value="Post Hole Digger">Post Hole Digger</option>
+          <option value="Mounting Kit">Chassis & Bracket Kit</option>
+        </select>
+
+        <select id="rigHpFilter" class="select-input">
+          <option value="all">All Tractor HP</option>
+          <option value="50">50 HP Compatible (3630)</option>
+          <option value="65">65–75 HP Compatible (5620 / 5630)</option>
+        </select>
+      </div>
+
+      <div class="filter-group hidden" id="spareFilters">
+        <select id="categoryFilter" class="select-input">
+          <option value="all">All Part Categories</option>
+          <option value="Engine">Engine</option>
+          <option value="Transmission">Transmission</option>
+          <option value="Hydraulic">Hydraulic & Linkage</option>
+          <option value="Steering">Steering & Brake</option>
+          <option value="Cooling">Cooling & Body</option>
+        </select>
+      </div>
+
+      <select id="sortSelect" class="select-input">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </section>
+    <section id="tractorsSection" class="content-section">
+      <div class="section-header">
+        <h2>Tractor Models</h2>
+        <span class="result-count" id="tractorCount"></span>
+      </div>
+      <div class="card-grid" id="tractorGrid"></div>
+    </section>
+    <section id="rigsSection" class="content-section hidden">
+      <div class="section-header">
+        <div>
+          <h2>Tractor Rig Mounting Systems</h2>
+          <p class="section-sub">
+            Heavy-duty DTH water-well rigs, rotary piling rigs, and sub-frame mounting kits for New Holland tractors
+          </p>
+        </div>
+        <span class="result-count" id="rigCount"></span>
+      </div>
+      <div class="card-grid" id="rigGrid"></div>
+    </section>
+    <section id="rotavatorsSection" class="content-section hidden">
+      <div class="section-header">
+        <div>
+          <h2>Rotavator Parts</h2>
+          <p class="section-sub">
+            Ploughing the soil efficiently with our range of Rotavator parts.
+          </p>
+        </div>
+        <span class="result-count" id="rotavatorCount"></span>
+      </div>
+      <div class="table-wrapper">
+        <table class="spares-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Rotavator</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rotavatorTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="sparesSection" class="content-section hidden">
+      <div class="section-header">
+        <h2>Spare Parts & Price List</h2>
+        <span class="result-count" id="spareCount"></span>
+      </div>
+      <div class="table-wrapper">
+        <table class="spares-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Part Name</th>
+              <th>Part Code</th>
+              <th>Category</th>
+              <th>Compatible Model</th>
+              <th>Price (INR)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="sparesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer hidden" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Project Estimate Cart</h3>
+      <button class="modal-close" id="closeCartBtn" aria-label="Close cart">×</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total Estimate:</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button class="btn btn-primary full-width" id="clearCartBtn">Clear Estimate</button>
+    </div>
+  </aside>
+  <footer class="footer hidden" id="appFooter">
+    <div class="container">
+      <p>
+        New Holland Tractor, Spares & Rig Mounting Management.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
